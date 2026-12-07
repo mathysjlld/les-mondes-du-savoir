@@ -50,6 +50,20 @@ const TREE_ANIMALS: TreeAnimal[] = [
 
 // Anecdotes / encouragements joués au clic (un rôle « compagnon » : ça réagit,
 // ça apprend quelque chose et ça motive — sans donner de monnaie, donc pas d'abus).
+// Nom affiché de chaque stade de croissance (en-tête au-dessus de la scène)
+const STAGE_LABELS: Record<string, string> = {
+  sprout_1: "🌱 Graine en Germination",
+  sprout_2: "🌱 Pousse Naissante",
+  sprout_3: "🌿 Jeune Pousse",
+  sapling_1: "☘️ Jeune Arbrisseau",
+  sapling_2: "🌲 Arbrisseau Vigoureux",
+  young_1: "🌳 Petit Arbre en Croissance",
+  young_2: "🌴 Grand Arbre en Croissance",
+  young_3: "🌳 Arbre Robuste",
+  mature: "🍏 Arbre Fruitier Mature",
+  magic: "✨ Arbre Magique Légendaire",
+};
+
 const ANIMAL_MESSAGES: Record<string, string[]> = {
   "tree-butterfly": [
     "Le savais-tu ? Les papillons goûtent avec leurs pattes ! 🦋",
@@ -191,14 +205,15 @@ export const KnowledgeTree: React.FC<KnowledgeTreeProps> = ({
 
   return (
     <div className="w-full max-w-[340px] mx-auto flex flex-col items-center gap-3">
-    <div className="relative w-full aspect-square bg-gradient-to-b from-sky-100/50 to-emerald-50/20 rounded-3xl p-4 border-4 border-sky-200/50 shadow-inner flex items-center justify-center overflow-hidden">
-      {/* Barre de croissance au-dessus de l'arbre */}
-      <div className={`absolute top-2 left-4 right-4 z-10 transition-all duration-700 ${glowing ? 'drop-shadow-[0_0_12px_rgba(16,185,129,0.7)]' : ''}`}>
-        <div className="flex items-center justify-between mb-0.5">
-          <span className={`text-[9px] sm:text-[10px] font-black tracking-wide uppercase ${glowing ? 'text-emerald-300' : 'text-emerald-700'} transition-colors duration-700`}>
-            🌱 Croissance
+      {/* En-tête de croissance (stade + %) et barre — HORS de la scène : posés en
+          absolu par-dessus le cadre, ils chevauchaient la bordure de l'image et
+          le nom du stade débordait sur deux lignes en bas du décor. */}
+      <div className={`w-full px-1 transition-all duration-700 ${glowing ? 'drop-shadow-[0_0_12px_rgba(16,185,129,0.7)]' : ''}`}>
+        <div className="flex items-center justify-between gap-2 mb-1">
+          <span className={`text-xs sm:text-sm font-black whitespace-nowrap truncate ${glowing ? 'text-emerald-500' : 'text-emerald-700'} transition-colors duration-700`}>
+            {STAGE_LABELS[stage]}
           </span>
-          <span className={`text-[9px] sm:text-[10px] font-bold ${glowing ? 'text-emerald-300' : 'text-emerald-600'} transition-colors duration-700`}>
+          <span className={`text-xs sm:text-sm font-bold shrink-0 ${glowing ? 'text-emerald-500' : 'text-emerald-600'} transition-colors duration-700`}>
             {Math.round(growthPercent)}%
           </span>
         </div>
@@ -212,6 +227,7 @@ export const KnowledgeTree: React.FC<KnowledgeTreeProps> = ({
         </div>
       </div>
 
+    <div className="relative w-full aspect-square bg-gradient-to-b from-sky-100/50 to-emerald-50/20 rounded-3xl p-4 border-4 border-sky-200/50 shadow-inner flex items-center justify-center overflow-hidden">
       <svg
         viewBox="0 0 100 100"
         className="w-full h-full select-none"
@@ -499,19 +515,6 @@ export const KnowledgeTree: React.FC<KnowledgeTreeProps> = ({
         )}
       </AnimatePresence>
 
-      {/* Texte indicateur en bas de l'arbre */}
-      <div className="absolute bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap bg-white/95 px-3 py-1 rounded-full shadow-md text-xs font-bold text-emerald-700 select-none">
-        {stage === "sprout_1" && "🌱 Graine en Germination"}
-        {stage === "sprout_2" && "🌱 Pousse Naissante"}
-        {stage === "sprout_3" && "🌿 Jeune Pousse"}
-        {stage === "sapling_1" && "☘️ Jeune Arbrisseau"}
-        {stage === "sapling_2" && "🌲 Arbrisseau Vigoureux"}
-        {stage === "young_1" && "🌳 Petit Arbre en Croissance"}
-        {stage === "young_2" && "🌴 Grand Arbre en Croissance"}
-        {stage === "young_3" && "🌳 Arbre Robuste"}
-        {stage === "mature" && "🍏 Arbre Fruitier Mature"}
-        {stage === "magic" && "✨ Arbre Magique Légendaire"}
-      </div>
     </div>
 
       {/* Bouton arrosoir — SOUS la scène (et non par-dessus) pour ne jamais masquer
